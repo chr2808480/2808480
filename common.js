@@ -1,4 +1,4 @@
-// 入力欄（応援フォーム・お題箱）の中かどうか
+// 入力欄の中かどうか
 // 入力欄の中だけは、右クリック・コピー・貼り付けを使えるようにしています。
 // （メモ帳などで書いた文章を貼り付けて送る人が多いためです）
 const isFormField = target => target instanceof Element && target.closest('input, textarea, select') !== null;
@@ -155,34 +155,3 @@ document.querySelectorAll('.post-photo img').forEach(img => {
     }
 });
 
-// 応援フォーム送信
-// EmailJS を読み込んでいるページ（トップ・Request）でだけ準備します。
-// 読み込んでいないブログなどのページでは、ここでエラーにならないようにしています。
-if (typeof emailjs !== 'undefined') {
- emailjs.init('5X817nnLC3qenuVtC');
-}
-const contactForm = document.getElementById('js-contact-form');
-const formStatus = document.getElementById('form-status');
-
-if (contactForm) {
- contactForm.addEventListener('submit', function (e) {
-  e.preventDefault();
-  formStatus.textContent = '送信中...';
-
-  // えとくらし用テンプレート（お題箱と共用）で送ります。
-  // メッセージは1行ずつに分けて送り、届くメールでも改行がそのまま見えるようにしています。
-  const data = new FormData(contactForm);
-  emailjs.send('service_rwf3ey8', 'template_etokurashi', {
-   form_name: '応援メッセージ',
-   name: data.get('name'),
-   message_lines: data.get('message').split(/\r?\n/),
-  })
-   .then(() => {
-    formStatus.textContent = '送信完了しました～。ありがとうございます！';
-    contactForm.reset();
-   })
-   .catch(() => {
-    formStatus.textContent = '送信できませんでした……。時間をおいてまたお試しください。';
-   });
- });
-}
