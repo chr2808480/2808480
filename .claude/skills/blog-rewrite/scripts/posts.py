@@ -30,7 +30,7 @@ STRING_FIELDS = ("title", "date", "category", "content")
 
 SITE_URL = "https://chr2808480.github.io/2808480/"
 # サイトマップに載せる、記事以外のページ（"" はトップページ）
-SITE_PAGES = ("", "gallery.html", "blog.html", "request.html", "privacy.html")
+SITE_PAGES = ("", "gallery.html", "blog.html", "privacy.html")
 POSTS_DIR = "posts"
 TEMPLATE = Path(__file__).resolve().parent.parent / "templates" / "post.html"
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
